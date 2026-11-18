@@ -63,7 +63,7 @@ static void saveWifi() {
 	JsonDocument doc;
 	doc["ssid"] = staSsid;
 	doc["pass"] = staPass;
-	leds.holdForFlash(100);
+	leds.holdForFlash(200);
 	File f = LittleFS.open("/wifi.json", "w");
 	if (!f) return;
 	serializeJson(doc, f);

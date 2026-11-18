@@ -77,7 +77,7 @@ private:
 	uint8_t *m_tx[2] = {};
 
 	// one queued transfer = 1 frame normally, up to MAX_SEGS repeats of it for holdForFlash()
-	static const int MAX_SEGS = 24;  // 184 ms
+	static const int MAX_SEGS = 48;  // 368 ms
 	struct Slot {
 		LedChain *self;
 		int segs;
