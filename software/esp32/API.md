@@ -84,6 +84,7 @@ The same fields as URL parameters, for `GET` (or a form `POST`):
 | 6 | Ripples | `ripple.rate` 1–60 /min, `ripple.speed` 2–90 °/s, `ripple.width` 10–90 °, `ripple.sat` 0–100 % |
 | 7 | Check | `check.time` 100–3000 ms, `check.r` `check.g` `check.b` `check.w` 0–1 |
 | 8 | Manual | colours per board: set in the web page, read from `manual` |
+| 9 | Pulse | `pulse.r` `pulse.g` `pulse.b` `pulse.w` 0–255, `pulse.low` `pulse.high` 0–100 %, `pulse.time` 200–30000 ms (one fade in + out) |
 
 Values outside the range are clipped. `/api/schema` always has the current list.
 

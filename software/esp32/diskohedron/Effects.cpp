@@ -36,11 +36,15 @@ void Effects::begin() {
 	m_leds.show();
 }
 
-void Effects::out(int tile, int r, int g, int b, int w) {
-	int bri = m_state.v(P_BRIGHTNESS);
-	// brightness in %, calibration gain in per mille
-	auto scale = [&](int v, int ch) { return (int)((uint32_t)v * bri * m_state.gain(tile, ch) / 100000); };
-	m_leds.set(tile, scale(r, 0), scale(g, 1), scale(b, 2), scale(w, 3));
+void Effects::out(int tile, float r, float g, float b, float w) {
+	// brightness in %, calibration gain in per mille; result with 8 fractional bits, which
+	// LedChain dithers (x 256 / 100000)
+	const float bri = m_state.v(P_BRIGHTNESS) * (256.0f / 100000.0f);
+	auto scale = [&](float v, int ch) {
+		float x = constrain(v, 0.0f, 255.0f) * bri * m_state.gain(tile, ch);
+		return (uint16_t)min(x, 255.0f * 256);
+	};
+	m_leds.set16(tile, scale(r, 0), scale(g, 1), scale(b, 2), scale(w, 3));
 }
 
 void Effects::update(uint32_t now) {
@@ -87,6 +91,7 @@ void Effects::update(uint32_t now) {
 		case MODE_COLOR: color(); break;
 		case MODE_RIPPLE: ripple(now); break;
 		case MODE_CHECK: check(now); break;
+		case MODE_PULSE: pulse(now); break;
 		case MODE_MANUAL:
 			for (int t = 0; t < 30; t++) {
 				const uint8_t *c = m_state.manual(t);
@@ -305,4 +310,22 @@ void Effects::check(uint32_t now) {
 	int rgbw[4] = {};
 	rgbw[colours[step / 30]] = level;
 	out(step % 30, rgbw[0], rgbw[1], rgbw[2], rgbw[3]);
+}
+
+// --------------------------------------------------------------- pulse
+// The whole lamp fades between two levels and back, smoothly like breathing. The levels are %
+// of the colour. The fade runs on a square curve, which the eye sees as an even fade
+// (linear duty would rush through the dark part and crawl at the top).
+void Effects::pulse(uint32_t now) {
+	uint32_t dt = m_lastStep ? now - m_lastStep : 0;
+	m_lastStep = now;
+	m_pulsePhase += (float)dt / m_state.v(P_PULSE_TIME);
+	m_pulsePhase -= (int)m_pulsePhase;
+
+	float lo = sqrtf(m_state.v(P_PULSE_LOW) / 100.0f), hi = sqrtf(m_state.v(P_PULSE_HIGH) / 100.0f);
+	float s = 0.5f - 0.5f * cosf(2 * PI * m_pulsePhase);  // 0 -> 1 -> 0, soft at both ends
+	float a = lo + (hi - lo) * s;
+	a *= a;
+	for (int t = 0; t < 30; t++)
+		out(t, m_state.v(P_PULSE_R) * a, m_state.v(P_PULSE_G) * a, m_state.v(P_PULSE_B) * a, m_state.v(P_PULSE_W) * a);
 }

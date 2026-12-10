@@ -16,6 +16,7 @@ const ModeDef MODES[MODE_COUNT] = {
 	{MODE_RIPPLE, "Ripples"},
 	{MODE_CHECK, "Check"},
 	{MODE_MANUAL, "Manual"},
+	{MODE_PULSE, "Pulse"},
 };
 
 const ParamDef PARAMS[P_COUNT] = {
@@ -46,6 +47,13 @@ const ParamDef PARAMS[P_COUNT] = {
 	{"check.g", MODE_CHECK, "Green", 0, 1, 1, "", "#4bd36b"},
 	{"check.b", MODE_CHECK, "Blue", 0, 1, 1, "", "#4b7bff"},
 	{"check.w", MODE_CHECK, "White", 0, 1, 1, "", "#f4f1e8"},
+	{"pulse.r", MODE_PULSE, "Red", 0, 255, 0, "", "#ff4b4b"},
+	{"pulse.g", MODE_PULSE, "Green", 0, 255, 0, "", "#4bd36b"},
+	{"pulse.b", MODE_PULSE, "Blue", 0, 255, 0, "", "#4b7bff"},
+	{"pulse.w", MODE_PULSE, "White", 0, 255, 255, "", "#f4f1e8"},
+	{"pulse.low", MODE_PULSE, "Lowest", 0, 100, 5, "%", ""},
+	{"pulse.high", MODE_PULSE, "Highest", 0, 100, 100, "%", ""},
+	{"pulse.time", MODE_PULSE, "Time (in + out)", 200, 30000, 4000, "ms", ""},
 };
 
 static int paramIndex(const char *key) {
@@ -193,6 +201,7 @@ void State::addBuiltinPresets(int after) {
 		{1, {"White drops", MODE_RIPPLE, {{P_RIPPLE_RATE, 4}, {P_RIPPLE_SPEED, 8}, {P_RIPPLE_WIDTH, 45}, {P_RIPPLE_SAT, 0}}}},
 		{1, {"Storm", MODE_RIPPLE, {{P_RIPPLE_RATE, 40}, {P_RIPPLE_SPEED, 45}, {P_RIPPLE_WIDTH, 20}, {P_RIPPLE_SAT, 100}}}},
 		{3, {"checklamp", MODE_CHECK, {{P_CHECK_TIME, 500}, {P_CHECK_R, 1}, {P_CHECK_G, 1}, {P_CHECK_B, 1}, {P_CHECK_W, 1}}}},
+		{4, {"Breathe", MODE_PULSE, {{P_PULSE_R, 60}, {P_PULSE_G, 20}, {P_PULSE_B, 0}, {P_PULSE_W, 255}, {P_PULSE_LOW, 5}, {P_PULSE_HIGH, 80}, {P_PULSE_TIME, 6000}}}},
 	};
 	for (auto &b : builtins) {
 		if (b.since <= after) continue;

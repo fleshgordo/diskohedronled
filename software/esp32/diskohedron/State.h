@@ -22,6 +22,7 @@ enum Mode : uint8_t {
 	MODE_RIPPLE = 6,
 	MODE_CHECK = 7,
 	MODE_MANUAL = 8,
+	MODE_PULSE = 9,
 	MODE_COUNT,
 	MODE_GLOBAL = 255,  // parameter belongs to all modes
 };
@@ -54,6 +55,13 @@ enum Param : uint8_t {
 	P_CHECK_G,
 	P_CHECK_B,
 	P_CHECK_W,
+	P_PULSE_R,
+	P_PULSE_G,
+	P_PULSE_B,
+	P_PULSE_W,
+	P_PULSE_LOW,
+	P_PULSE_HIGH,
+	P_PULSE_TIME,
 	P_COUNT,
 };
 
@@ -130,7 +138,7 @@ private:
 	int16_t m_values[P_COUNT];
 	uint8_t m_manual[NUM_TILES * 4] = {};  // manual mode, set per board from the UI
 	std::vector<Preset> m_presets;
-	static constexpr int PRESETS_VERSION = 3;  // bump when adding a built-in preset
+	static constexpr int PRESETS_VERSION = 4;  // bump when adding a built-in preset
 	int m_presetsVersion = 0;                  // of /presets.json, 0 = none yet
 	uint32_t m_saveAt = 0;
 

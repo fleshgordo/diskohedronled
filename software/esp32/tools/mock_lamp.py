@@ -17,7 +17,7 @@ from websockets.http11 import Response
 from websockets.datastructures import Headers
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-MODES = ["Off", "Flicker", "Colour noise", "Game of Life", "Sweep", "Colour", "Ripples", "Check", "Manual"]
+MODES = ["Off", "Flicker", "Colour noise", "Game of Life", "Sweep", "Colour", "Ripples", "Check", "Manual", "Pulse"]
 P = [("brightness",-1,"Brightness",0,100,100,"%",""),("power",-1,"Lamp on",0,1,1,"",""),("flicker.level",1,"Intensity",0,255,40,"","#f4f1e8"),
      ("flicker.rate",1,"Interval",10,500,40,"ms",""),("noise.r",2,"Red",0,255,255,"","#ff4b4b"),
      ("noise.g",2,"Green",0,255,255,"","#4bd36b"),("noise.b",2,"Blue",0,255,255,"","#4b7bff"),
@@ -29,11 +29,13 @@ P = [("brightness",-1,"Brightness",0,100,100,"%",""),("power",-1,"Lamp on",0,1,1
      ("ripple.rate",6,"Drops per minute",1,60,8,"",""),("ripple.speed",6,"Speed",2,90,12,"°/s",""),
      ("ripple.width",6,"Ring width",10,90,35,"°",""),("ripple.sat",6,"Colourfulness",0,100,80,"%",""),
      ("check.time",7,"Time per board",100,3000,500,"ms",""),("check.r",7,"Red",0,1,1,"","#ff4b4b"),
-     ("check.g",7,"Green",0,1,1,"","#4bd36b"),("check.b",7,"Blue",0,1,1,"","#4b7bff"),("check.w",7,"White",0,1,1,"","#f4f1e8")]
+     ("check.g",7,"Green",0,1,1,"","#4bd36b"),("check.b",7,"Blue",0,1,1,"","#4b7bff"),("check.w",7,"White",0,1,1,"","#f4f1e8"),
+     ("pulse.r",9,"Red",0,255,0,"","#ff4b4b"),("pulse.g",9,"Green",0,255,0,"","#4bd36b"),("pulse.b",9,"Blue",0,255,0,"","#4b7bff"),("pulse.w",9,"White",0,255,255,"","#f4f1e8"),
+     ("pulse.low",9,"Lowest",0,100,5,"%",""),("pulse.high",9,"Highest",0,100,100,"%",""),("pulse.time",9,"Time (in + out)",200,30000,4000,"ms","")]
 schema = {"type":"schema","version":"1.1.0","built":"Nov 17 2026 15:02:11","chip":"ESP32-C3 (mock)","appUsed":64,"modes":[{"id":i,"name":n} for i,n in enumerate(MODES)],
           "params":[dict(key=k,mode=m,label=l,min=a,max=b,unit=u,color=c) for k,m,l,a,b,d,u,c in P]}
 state = {"mode": 4, "values": {k: d for k,m,l,a,b,d,u,c in P}, "manual": "00000000" * 30}
-presets = [{"name": "Flicker full", "mode": 1}, {"name": "Flicker low", "mode": 1}, {"name": "Krazy red", "mode": 2}, {"name": "Krazy green", "mode": 2}, {"name": "Krazy blue", "mode": 2}, {"name": "Redred", "mode": 2}, {"name": "Life slow", "mode": 3}, {"name": "Life fast", "mode": 3}, {"name": "Fast sweep", "mode": 4}, {"name": "Red", "mode": 5}, {"name": "Warm white", "mode": 5}, {"name": "Cold white", "mode": 5}, {"name": "Slow rain", "mode": 6}, {"name": "White drops", "mode": 6}, {"name": "Storm", "mode": 6}, {"name": "checklamp", "mode": 7}]  # = built-in presets in State.cpp
+presets = [{"name": "Flicker full", "mode": 1}, {"name": "Flicker low", "mode": 1}, {"name": "Krazy red", "mode": 2}, {"name": "Krazy green", "mode": 2}, {"name": "Krazy blue", "mode": 2}, {"name": "Redred", "mode": 2}, {"name": "Life slow", "mode": 3}, {"name": "Life fast", "mode": 3}, {"name": "Fast sweep", "mode": 4}, {"name": "Red", "mode": 5}, {"name": "Warm white", "mode": 5}, {"name": "Cold white", "mode": 5}, {"name": "Slow rain", "mode": 6}, {"name": "White drops", "mode": 6}, {"name": "Storm", "mode": 6}, {"name": "checklamp", "mode": 7}, {"name": "Breathe", "mode": 9}]  # = built-in presets in State.cpp
 clients = set()
 wifi = {"type":"wifi","ssid":"","status":"off","hostname":"diskoledron","scanning":False,"networks":[]}
 

@@ -127,6 +127,7 @@ are saved 3 s after the last edit.
 | Ripples      | (new)               | drops/min, speed, ring width, colourfulness |
 | Check        | (new)               | time per board, colours (checkboxes): boards 1-30 one at a time, preset "checklamp" |
 | Manual       | (new)               | colour per board: tap boards (several at once) and set R/G/B/W; saved with presets |
+| Pulse        | (new)               | R/G/B/W, lowest and highest level (%), time for one fade in + out; preset "Breathe" |
 
 Plus a global brightness (0–100 %). All values are 0–255 now; the old full
 scale was 165.

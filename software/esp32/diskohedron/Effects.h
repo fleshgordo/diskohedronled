@@ -18,7 +18,7 @@ public:
 	void update(uint32_t now);  // call every EFFECT_TICK_MS
 
 private:
-	void out(int tile, int r, int g, int b, int w);
+	void out(int tile, float r, float g, float b, float w);  // 0..255, fractions are kept
 
 	void flicker(uint32_t now);
 	void noise(uint32_t now);
@@ -27,6 +27,7 @@ private:
 	void color();
 	void ripple(uint32_t now);
 	void check(uint32_t now);
+	void pulse(uint32_t now);
 
 	// game of life
 	void lifeSeed();
@@ -61,4 +62,6 @@ private:
 	// check: one board at a time, 1..30, once per selected colour
 	float m_checkPos = 0;  // in boards, the fraction is the fade
 	uint32_t m_checkLast = 0;
+
+	float m_pulsePhase = 0;  // 0..1 = one fade in + out
 };
